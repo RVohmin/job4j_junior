@@ -1,11 +1,12 @@
 package ru.job4j.design.tdd;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class SimpleGeneratorTest {
     @Test
@@ -15,7 +16,7 @@ public class SimpleGeneratorTest {
         Map<String, String> data = Map.of("name", "Petr", "subject", "you");
         String checked = "I am a Petr, Who are you?";
         String result = template.generate(text, data);
-        assertEquals(checked, result, checked);
+        assertEquals(result, checked);
     }
 
     @Test
@@ -28,24 +29,20 @@ public class SimpleGeneratorTest {
         assertThat(result, is(checked));
     }
 
-    @Test(expected = Exception.class)
+    @Test
     public void whenMapEmptyThenException() throws Exception {
         Template template = new SimpleGenerator();
         String text = " Help, ${sos}, ${sos}, ${sos}";
         Map<String, String> data = Map.of("cos", "Aaaa");
-        String checked = " Help, Ааaа, Ааaа, Ааaа";
-        String result = template.generate(text, data);
-        assertThat(result, is(checked));
+        assertThrows(Exception.class, () -> template.generate(text, data));
     }
 
-    @Test(expected = Exception.class)
+    @Test
     public void whenMapHasExtraKeysThenException() throws Exception {
         Template template = new SimpleGenerator();
         String text = " Help, ${sos}, ${sos}, ${sos}";
         Map<String, String> data = Map.of("sos", "Aaaa", "extra", "Aaaa");
-        String checked = " Help, Аааa, Аааa, Аааa";
-        String result = template.generate(text, data);
-        assertThat(result, is(checked));
+        assertThrows(Exception.class, () -> template.generate(text, data));
     }
 
 }

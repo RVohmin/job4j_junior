@@ -1,11 +1,12 @@
 package ru.job4j.design.srp;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Calendar;
 
-import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ReportEngineTest {
     @Test
@@ -20,7 +21,7 @@ public class ReportEngineTest {
 
         String expect = "name: " + worker1.getName()
                 + System.lineSeparator()
-                + "salary: " + worker1.getSalary() + " euros;\n";
+                + "salary: " + worker1.getSalary() + " euros;" + System.lineSeparator();
         assertThat(engine.generate(em -> true, hrText, hrDep), is(expect));
     }
 
@@ -51,7 +52,7 @@ public class ReportEngineTest {
                 + System.lineSeparator()
                 + "<body>"
                 + System.lineSeparator()
-                + "<p>" + "name: " + worker1.getName() + "</p>\n"
+                + "<p>" + "name: " + worker1.getName() + "</p>" + System.lineSeparator()
                 + "<p>" + "salary: " + worker1.getSalary() + " euros;</p>"
                 + System.lineSeparator()
                 + System.lineSeparator()

@@ -1,28 +1,29 @@
 package ru.job4j.iterator;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
-import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.*;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ConverterTest {
     Iterator<Integer> it;
 
-    @Before
-    public void setUp () {
+    @BeforeEach
+    public void setUp() {
         Iterator<Integer> it1 = Arrays.asList(1, 2, 3).iterator();
         Iterator<Integer> it2 = Arrays.asList(4, 5, 6).iterator();
         Iterator<Integer> it3 = Arrays.asList(7, 8, 9).iterator();
         Iterator<Iterator<Integer>> its = Arrays.asList(it1, it2, it3).iterator();
-        Converter IteratorOfIterators = new Converter();
-        it = IteratorOfIterators.convert(its);
+        Converter iteratorOfIterators = new Converter();
+        it = iteratorOfIterators.convert(its);
     }
 
     @Test
-    public void hasNextNextSequentialInvocation () {
+    public void hasNextNextSequentialInvocation() {
         assertThat(it.hasNext(), is(true));
         assertThat(it.next(), is(1));
         assertThat(it.hasNext(), is(true));
@@ -45,7 +46,7 @@ public class ConverterTest {
     }
 
     @Test
-    public void testsThatNextMethodDoesntDependsOnPriorHasNextInvocation () {
+    public void testsThatNextMethodDoesntDependsOnPriorHasNextInvocation() {
         assertThat(it.next(), is(1));
         assertThat(it.next(), is(2));
         assertThat(it.next(), is(3));
@@ -58,7 +59,7 @@ public class ConverterTest {
     }
 
     @Test
-    public void sequentialHasNextInvocationDoesntAffectRetrievalOrder () {
+    public void sequentialHasNextInvocationDoesntAffectRetrievalOrder() {
         assertThat(it.hasNext(), is(true));
         assertThat(it.hasNext(), is(true));
         assertThat(it.next(), is(1));
@@ -73,26 +74,26 @@ public class ConverterTest {
     }
 
     @Test
-    public void hasNextShouldReturnFalseInCaseOfEmptyIterators(){
+    public void hasNextShouldReturnFalseInCaseOfEmptyIterators() {
         Iterator<Integer> it1 = Collections.emptyIterator();
         Iterator<Integer> it2 = Collections.emptyIterator();
         Iterator<Integer> it3 = Collections.emptyIterator();
         Iterator<Iterator<Integer>> its = Arrays.asList(it1, it2, it3).iterator();
-        Converter IteratorOfIterators = new Converter();
-        it = IteratorOfIterators.convert(its);
+        Converter iteratorOfIterators = new Converter();
+        it = iteratorOfIterators.convert(its);
         assertThat(it.hasNext(), is(false));
     }
 
-    @Test(expected = NoSuchElementException.class)
-    public void invocationOfNextMethodShouldThrowNoSuchElementException(){
-        Iterator<Integer> it1 = Arrays.asList(1,2,3).iterator();
+    @Test
+    public void invocationOfNextMethodShouldThrowNoSuchElementException() {
+        Iterator<Integer> it1 = Arrays.asList(1, 2, 3).iterator();
         Iterator<Iterator<Integer>> its = Collections.singletonList(it1).iterator();
-        Converter IteratorOfIterators = new Converter();
-        it = IteratorOfIterators.convert(its);
+        Converter iteratorOfIterators = new Converter();
+        it = iteratorOfIterators.convert(its);
         assertThat(it.next(), is(1));
         assertThat(it.next(), is(2));
         assertThat(it.next(), is(3));
-        it.next();
+        assertThrows(NoSuchElementException.class, it::next);
     }
 
 }
